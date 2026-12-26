@@ -1,0 +1,61 @@
+// The Sunken Crown quest chain: six tasks that walk (and drive) the player
+// across every district of Auralis, plus the townsfolk who hand them out.
+
+export const NPCS = [
+  { id: 'ines',  name: 'Harbormaster Ines', home: 'port',     x: 560,  y: 1985, hue: 0.02, wander: 46,
+    lines: ['Wren! The tide-bells rang backwards at dawn. Something stirs under the lake.',
+            'Take my skimmer keys. The whole continent is yours to cross — foot or wheels.'] },
+  { id: 'tomas', name: 'Tomas the Net-Mender', home: 'port',  x: 640,  y: 2080, hue: 0.58, wander: 60,
+    lines: ['Forty lore motes drift the wilds, ranger. Catch them all and the map sings.',
+            'Mind the lake bridges. Planks sing too, but worse.'] },
+  { id: 'saff',  name: 'Saff the Herbalist', home: 'mistwood', x: 980, y: 1185, hue: 0.36, wander: 40,
+    lines: ['Mistwood keeps its own weather. Silver, mostly, with opinions.',
+            'Sunshards only fall where the jade grass grows tallest. North-west, dear.'] },
+  { id: 'orin',  name: 'Orin Skyroot', home: 'terrace',     x: 820,  y: 395,  hue: 0.13, wander: 55,
+    lines: ['Five shards, five bright teeth of the old crown. Gather them gently.',
+            'From the terrace you can see every road you have ever taken. And two you have not.'] },
+  { id: 'vesk',  name: 'Vesk the Bellkeeper', home: 'falls', x: 2930, y: 435, hue: 0.78, wander: 44,
+    lines: ['Ring my three towers and the falls answer in harmony. Mind the order of your feet, not the bells.',
+            'Crystals hum when a storm is thinking about it.'] },
+  { id: 'mira',  name: 'Mira the Cartographer', home: 'watch', x: 3160, y: 2180, hue: 0.9, wander: 0,
+    lines: ['My cart axle snapped in the barrens. A ride to Ashen Watch would save my maps — and me.',
+            'I charted a road that is not on any map. It is the one you are about to drive.'] },
+  { id: 'pello', name: 'Pello of the Flats', home: 'flats',  x: 1830, y: 2125, hue: 0.1, wander: 70,
+    lines: ['The mill turns whether the wind asks or not. Grain waits for no one.',
+            'Savanna rule: if the grass bows, something big is walking. Usually you.'] },
+  { id: 'queen', name: 'Echo of Queen Auralis', home: 'crown', x: 1850, y: 1210, hue: 0.52, wander: 0,
+    lines: ['Little ranger. You carry my crown in pieces, as I once carried this land in one.'] },
+];
+
+export const QUESTS = [
+  { id: 'harbor', title: 'The Backwards Tide-Bells',
+    text: 'Speak with Harbormaster Ines at Coral Port',
+    target: { x: 560, y: 1985 }, reward: 20,
+    done: 'Ines presses tide-medicine into your pack. "Mistwood, quickly — Saff is waiting."' },
+  { id: 'medicine', title: 'Medicine for the Mistwood',
+    text: 'Deliver the tide-medicine to Saff in Mistwood Hollow',
+    target: { x: 980, y: 1185 }, reward: 40,
+    done: 'Saff brews the medicine into silver tea. "Now — the crown. Its shards fell in the highlands."' },
+  { id: 'shards', title: 'Five Teeth of the Crown',
+    text: 'Gather 5 sunshards in the Jade Highlands',
+    target: { x: 900, y: 420 }, reward: 80, counter: 'shards',
+    done: 'The shards hum in your pack, five bright notes. The barrens call next: someone is stranded.' },
+  { id: 'rescue', title: 'The Stranded Cartographer',
+    text: 'Find Mira in the Obsidian Barrens and drive her to Ashen Watch',
+    target: { x: 3160, y: 2180 }, reward: 90,
+    done: 'Mira unrolls a map that draws itself. "The falls bells, ranger. Wake the water."' },
+  { id: 'bells', title: 'Wake the Water',
+    text: 'Ring the 3 bell towers of Crystal Falls',
+    target: { x: 2930, y: 400 }, reward: 90, counter: 'bells',
+    done: 'The falls answer in harmony and the lake goes glass-still. The crown is ready.' },
+  { id: 'crown', title: 'The Sunken Crown',
+    text: 'Place the sunshards on the altar of the Sunken Crown',
+    target: { x: 1850, y: 1245 }, reward: 200,
+    done: 'Light pours up from the lake. Auralis remembers its queen — and its ranger.' },
+];
+
+export const SIDE_GOALS = [
+  'Collect 40 lore motes scattered across the wilds',
+  'Visit all 7 landmarks of Auralis',
+  'Cross the continent by skimmer: port to falls without swimming',
+];
